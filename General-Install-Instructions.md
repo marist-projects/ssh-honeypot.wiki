@@ -1,6 +1,6 @@
 - [ ] Pre-Install Commands
 	- [ ] Update and Upgrade Packages 
-		- [ ] <code>apt-get update && apt-get upgrade/yum update && yum upgrade</code>
+		- [ ] <code>apt-get update && apt-get upgrade</code>/<code>yum update && yum upgrade</code>
 	- [ ] Download Source Files
 		- [ ] apt-get install git/yum install git
 		- [ ] git clone https://github.com/marist-projects/ssh-honeypot.git
