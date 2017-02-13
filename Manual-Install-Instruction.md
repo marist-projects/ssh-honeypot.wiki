@@ -32,13 +32,18 @@ ftp://ftp4.usa.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-7.2p1.tar.gz</co
 			- [ ] <code>mv /usr/local/source/openssh/openssh-7.2p1/sshd.c /usr/local/source/openssh/openssh-7.2p1/sshd.c.orig</code>
 			- [ ] <code>mv /usr/local/source/openssh/openssh-7.2p1/auth2-pubkey.c /usr/local/source/openssh/openssh-7.2p1/auth2-pubkey.c.orig</code>
 		- [ ] Modifying SSH 
-			 - [ ] <code>cp ${STARTING_DIRECTORY}/build/auth-passwd.c /usr/local/source/openssh/openssh-7.2p1/auth-passwd.c</code>
-			 - [ ] <code>cp ${STARTING_DIRECTORY}/build/sshd.c /usr/local/source/openssh/openssh-7.2p1/sshd.c</code>
-			 - [ ] <code>cp ${STARTING_DIRECTORY}/build/auth2-pubkey.c /usr/local/source/openssh}/openssh-7.2p1/auth2-pubkey.c>/code>
-			 - [ ] <code>
-			 - [ ] <code>
-			 - [ ] <code>
-			 - [ ] <code>
-			 - [ ] <code>
+			 - [ ] Replace **STARTINGDIR** with the file path to the downloaded github files
+			 - [ ] <code>cp **STARTINGDIR**/build/auth-passwd.c /usr/local/source/openssh/openssh-7.2p1/auth-passwd.c</code>
+			 - [ ] <code>cp **STARTINGDIR**/build/sshd.c /usr/local/source/openssh/openssh-7.2p1/sshd.c</code>
+			 - [ ] <code>cp **STARTINGDIR**/build/auth2-pubkey.c /usr/local/source/openssh}/openssh-7.2p1/auth2-pubkey.c>/code>
+			 - [ ] <code>cd /usr/local/source/openssh/openssh-7.2p1</code>
+			 - [ ] <code>./configure</code>
+			 - [ ] <code>make</code>
+			 - [ ] <code>make install</code>
+			 - [ ] <code>cp sshd /usr/local/sbin/sshd-new</code>
+			 - [ ] <code>chmod a+rx sshd /usr/local/sbin/sshd-new</code>
+	- [ ] Configuring Ports with the new SSH service
+
+
 
 
