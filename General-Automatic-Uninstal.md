@@ -1,0 +1,6 @@
+- [ ] Pre-Install Commands
+	- [ ] Change file permissions
+		- [ ] chmod +x uninstall.sh
+- [ ] Uninstall Commands
+	- [ ] Run uninstall script
+		- [ ] ./uninstall.sh
