@@ -1,4 +1,3 @@
-##General Automatic Install Documentation
 - [ ] Pre-Install Commands
 	- [ ] Update and Upgrade Packages 
 		- [ ] apt-get update && apt-get upgrade/yum update && yum upgrade
