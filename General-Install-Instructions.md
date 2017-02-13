@@ -4,9 +4,10 @@
 	- [ ] Download Source Files
 		- [ ] apt-get install git/yum install git
 		- [ ] git clone https://github.com/marist-projects/ssh-honeypot.git
+	- [ ] Move into the folder and change file permissions
+                - [ ] cd ssh-honeypot
+		- [ ] chmod +x install.sh
 - [ ] Install Commands
-	- [ ] Change file permissions
-		- [ ] chmod +x install.sh uninstall.sh
 	- [ ] Run install script
 		- [ ] ./install.sh
 	- [ ] Install Options
