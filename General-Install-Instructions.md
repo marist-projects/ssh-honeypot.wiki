@@ -1,15 +1,15 @@
 - [ ] Pre-Install Commands
 	- [ ] Update and Upgrade Packages 
-		- [ ] <code>apt-get update && apt-get upgrade</code>/<code>yum update && yum upgrade</code>
+		- [ ] <code>apt-get update && apt-get upgrade</code> / <code>yum update && yum upgrade</code>
 	- [ ] Download Source Files
-		- [ ] apt-get install git/yum install git
-		- [ ] git clone https://github.com/marist-projects/ssh-honeypot.git
+		- [ ] <code>apt-get install git</code> / <code>yum install git</code>
+		- [ ] <code>git clone https://github.com/marist-projects/ssh-honeypot.git</code>
 	- [ ] Move into the folder and change file permissions
-		- [ ] cd ssh-honeypot
-		- [ ] chmod +x install.sh
+		- [ ] <code>cd ssh-honeypot</code>
+		- [ ] <code>chmod +x install.sh</code>
 - [ ] Install Commands
 	- [ ] Run install script
-		- [ ] ./install.sh
+		- [ ] <code>./install.sh</code>
 	- [ ] Install Options
 		- [ ] Please specify the port that SSH should be changed to (we recommend 48000-65535)
 			- [ ] Enter any port atleast 48000 or above
