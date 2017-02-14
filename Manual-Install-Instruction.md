@@ -6,10 +6,10 @@
 		- [ ] Replace **PORT** with whatever port you want to send your syslog message on. Default is usally 514
 		- [ ] If you want to send messages using UDP issue the following commands
 			- [ ] <code>sed -i '/#$ModLoad imudp/ c\$ModLoad imudp' /etc/rsyslog.conf</code>
-			- [ ] <code>sed -i '/#$InputUDPServerRun .*/ c\$InputUDPServerRun **PORT**' /etc/rsyslog.conf
+			- [ ] <code>sed -i '/#$InputUDPServerRun .\*/ c\$InputUDPServerRun **PORT**' /etc/rsyslog.conf
 		- [ ] If you want to send messages using TCP issue the following commands
 			- [ ] <code>sed -i '/#$ModLoad imtcp/ c\$ModLoad imtcp' /etc/rsyslog.conf</code>
-			- [ ] <code>sed -i '/#$InputTCPServerRun .*/ c\$InputTCPServerRun **PORT**' /etc/rsyslog.conf</code>
+			- [ ] <code>sed -i '/#$InputTCPServerRun .\*/ c\$InputTCPServerRun **PORT**' /etc/rsyslog.conf</code>
 	- [ ] Configure Rsyslog Message queue
 		- [ ] Repalce **DISKSIZE** with the number of GB you want to provide for the message queue
 		- [ ] <code>echo "#HONEYPOT CONFIGURATION START" >> /etc/rsyslog.conf</code>
