@@ -5,7 +5,7 @@
 		- [ ] If your installing on a raspberry pi, this set might be nessary.
 		- [ ] To check if you you are taking advantage of the full size of your SD Card issue the following command
 		- [ ] <code>df -h</code>
-		- [ ] If you do not see that your SD card is using all of its space please follow these [instructions](https://github.com/marist-projects/ssh-honeypot/wiki/Formatting-SD-Card) on resizing it
+		- [ ] If you do not see that your SD card is using all of its space please follow these [instructions](https://github.com/marist-projects/ssh-honeypot/wiki/Reszing-a-SD-Card) on resizing it
 - [ ] Install Commands
 	- [ ] Configure Rsyslog Protocol
 		- [ ] Replace **PORT** with whatever port you want to send your syslog message on. Default is usally 514
