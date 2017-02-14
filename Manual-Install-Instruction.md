@@ -2,6 +2,28 @@
 	- [ ] Update and Upgrade Packages 
 		- [ ] <code>apt-get update && apt-get upgrade</code> / <code>yum update && yum upgrade</code>
 - [ ] Install Commands
+	- [ ] Configure Rsyslog Protocol
+		- [ ] Replace **PORT** with whatever port you want to send your syslog message on. Default is usally 514
+		- [ ] If you want to send messages using UDP issue the following commands
+			- [ ] <code>sed -i '/#$ModLoad imudp/ c\$ModLoad imudp' /etc/rsyslog.conf</code>
+			- [ ] <code>sed -i '/#$InputUDPServerRun .*/ c\$InputUDPServerRun **PORT**' /etc/rsyslog.conf</code>
+		- [ ] If you want to send messages using TCP issue the following commands
+			- [ ] <code>sed -i '/#$ModLoad imtcp/ c\$ModLoad imtcp' /etc/rsyslog.conf</code>
+			- [ ] <code>sed -i '/#$InputTCPServerRun .*/ c\$InputTCPServerRun **PORT**' /etc/rsyslog.conf</code>
+	- [ ] Configure Rsyslog Message queue
+		- [ ] Repalce **DISKSIZE** with the number of GB you want to provide for the message queue
+		- [ ] <code>echo "#HONEYPOT CONFIGURATION START" >> /etc/rsyslog.conf</code>
+		- [ ] <code>echo "\$WorkDirectory /var/lib/rsyslog" >> /etc/rsyslog.conf</code>
+		- [ ] <code>echo "\$ActionQueueFileName fwdRule1" >> /etc/rsyslog.conf</code>
+		- [ ] <code>echo "\$ActionQueueMaxDiskSpace **DISKSIZE**g" >> /etc/rsyslog.conf</code>
+		- [ ] <code>echo "\$ActionQueueSaveOnShutdown on" >> /etc/rsyslog.conf</code>
+		- [ ] <code>echo "\$ActionQueueType LinkedList" >> /etc/rsyslog.conf</code>
+		- [ ] <code>echo "\$ActionResumeRetryCount -1" >> /etc/rsyslog.conf</code>
+		- [ ] <code>echo "#HONEYPOT CONFIGURATION END" >> /etc/rsyslog.conf</code>
+	- [ ] Configure Rsyslog Remote Logging Server
+		- [ ] Repalce **SERVERIP** with the remote server IP where you want to send your logs
+		- [ ] <code>echo "*.* @@**SERVERIP**;RSYSLOG_SyslogProtocol23Format" > /etc/rsyslog.d/00-honeypot.conf</code>
+		- [ ] <code>service rsyslog restart</code>
 	- [ ] Changing Default Port
 		- [ ] Replace **PORTNUMBER** with whatever port you want, we recommend something above 48,000
 		- [ ] <code>sed -i "0,/RE/s/.*Port .*/Port **PORTNUMBER**/g" /etc/ssh/sshd_config</code>
@@ -21,6 +43,10 @@
 	- [ ] Creating new Directories
 		- [ ] <code>mkdir -p /usr/local/source/openssh</code>
 		- [ ] <code>mkdir /var/log/ssh-honeypot</code>
+	- [ ] Creating a HPID
+		- [ ] NOTE: Only create one if you do not have one already. The automatic installer makes one for you
+		- [ ] export HPID=$(dbus-uuidgen)
+                - [ ] Make note of your HPID, you will need it later
 	- [ ] Configuring new SSH services
 		- [ ] Downloading OpenSSH
 			- [ ] <code>wget -P /usr/local/source/openssh
@@ -42,7 +68,45 @@ ftp://ftp4.usa.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-7.2p1.tar.gz</co
 			 - [ ] <code>make install</code>
 			 - [ ] <code>cp sshd /usr/local/sbin/sshd-new</code>
 			 - [ ] <code>chmod a+rx sshd /usr/local/sbin/sshd-new</code>
-	- [ ] Configuring Ports with the new SSH service
+	- [ ] Configuring the new SSH Service to start on boot
+		- [ ] <code>echo "#!/bin/sh -e" > /etc/rc.local</code>
+		- [ ] <code>echo "#" >> /etc/rc.local</code>
+		- [ ] <code>echo "# rc.local" >> /etc/rc.local</code>
+		- [ ] <code>echo "#" >> /etc/rc.local</code>
+		- [ ] <code>echo "# This script is executed at the end of each multiuser runlevel." >> /etc/rc.local</code>
+		- [ ] <code>echo "# Make sure that the script will 'exit 0' on success or any other" >> /etc/rc.local</code>
+		- [ ] <code>echo "# value on error." >> /etc/rc.local</code>
+		- [ ] <code>echo "#" >> /etc/rc.local</code>
+		- [ ] <code>echo "# In order to enable or disable this script just change the execution" >> /etc/rc.local</code>
+		- [ ] <code>echo "# bits." >> /etc/rc.local</code>
+		- [ ] <code>echo "#" >> /etc/rc.local</code>
+		- [ ] <code>echo "# By default this script does nothing." >> /etc/rc.local</code>
+		- [ ] <code>echo "export HPID=${HPID}" >> /etc/rc.local</code>
+	- [ ] Configuring the new SSH service to run on any port
+		- [ ] <code>echo "Ports:" > /usr/local/etc/active_ports.txt</code>
+		- [ ] NOTE: Do the following steps for as many ports as you want. Replace **PORT** with whatever port you want and replace **STARTDIR** with the file path to the downloaded github files
+		- [ ] <code>cp **STARTDIR**/build/sshd_config-template /usr/local/etc/sshd_config-**PORT**</code>
+		- [ ] <code>sed -i "0,/RE/s/Port .*/Port **PORT**/g" /usr/local/etc/sshd_config-**PORT**</code>
+		- [ ] <code>echo "/usr/local/sbin/sshd-new -f /usr/local/etc/sshd_config-**PORT**" >> /etc/rc.local
+		- [ ] <code>/usr/local/sbin/sshd-new -f /usr/local/etc/sshd_config-**PORT**
+		- [ ] <code>echo -n "**PORT**," >> /usr/local/etc/active_ports.txt
+	- [ ] Finish Configuring rc.local
+		- [ ] <code>echo "exit 0" >> /etc/rc.local</code>
+		- [ ] <code>chmod a+x /etc/rc.local</code>
+- [ ] Post-Install Commands
+	- [ ] Verify Processes are Running
+		- [ ] <code>ps aux</code>
+ 		- [ ] You should see process that looks like this <code>/usr/local/sbin/sshd-new -f /usr/local/etc/sshd_config-**PORT**</code>. There should be a process running for each port you told the new SSH service to run on.
+	- [ ] Verify Logging
+		- [ ] Debian Based System
+			- [ ] tail -f /var/log/auth.log
+		- [ ] Centos 
+			- [ ] tail -f /var/log/message
+		- [ ] Now you should be able to attack your honeypot and see the attacks while tailing this file
+
+
+	
+
 
 
 
