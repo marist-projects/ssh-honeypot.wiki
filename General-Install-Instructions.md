@@ -2,7 +2,7 @@
 	- [ ] Update and Upgrade Packages 
 		- [ ] <code>apt-get update && apt-get upgrade</code> / <code>yum update && yum upgrade</code>
 	- [ ] Resizing your SD Card
-		- [ ] If your installing on a raspberry pi, this set might be nessary.
+		- [ ] If your installing on a raspberry pi, this set might be necessary.
 		- [ ] To check if you you are taking advantage of the full size of your SD Card issue the following command
 		- [ ] <code>df -h</code>
 		- [ ] If you do not see that your SD card is using all of its space please follow these [instructions](https://github.com/marist-projects/ssh-honeypot/wiki/Reszing-a-SD-Card) on resizing it
