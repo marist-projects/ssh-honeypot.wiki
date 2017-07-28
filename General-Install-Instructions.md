@@ -5,7 +5,7 @@
 		- [ ] If your installing on a raspberry pi, this set might be necessary.
 		- [ ] To check if you you are taking advantage of the full size of your SD Card issue the following command
 		- [ ] <code>df -h</code>
-		- [ ] If you do not see that your SD card is using all of its space please follow these [instructions](https://github.com/marist-projects/ssh-honeypot/wiki/Reszing-a-SD-Card) on resizing it
+		- [ ] If you do not see that your SD card is using all of its space please follow these [instructions](https://github.com/marist-projects/ssh-honeypot/wiki/Resizing-a-SD-Card) on resizing it
 	- [ ] Download Source Files
 		- [ ] <code>apt-get install git</code> / <code>yum install git</code>
 		- [ ] <code>git clone https://github.com/marist-projects/ssh-honeypot.git</code>
@@ -17,12 +17,12 @@
 		- [ ] <code>./install.sh</code>
 	- [ ] Install Options
 		- [ ] Please specify the port that SSH should be changed to (we recommend 48000-65535)
-			- [ ] Enter any port atleast 48000 or above
+			- [ ] Enter any port at least 48000 or above
 		- [ ] Specify a port range or comma-separated ports to install honeypots on [22-30 or 22,2222,30]
-			- [ ] You can manually enter ports seperated by a comma or enter a port range
+			- [ ] You can manually enter ports separated by a comma or enter a port range
 		- [ ] Please specify the ip that rsyslog should send logs to [press enter for none | format: 0.0.0.0:Port]
 			- [ ] You can enter your Syslog server ip here, followed by the port. If you do not want the logs to be send anywhere just hit enter
 		- [ ] Which protocol would you like to use for SYSLOG (UDP or TCP)
 			- [ ] Specify UDP or TCP for sending your logs
-		- [ ] Please specifiy the maximum number of GB to store for message queue[enter for 1GB]
-			- [ ] Please enter a numberic value for the amount of GBs you want to decicate to the message queue
+		- [ ] Please specify the maximum number of GB to store for message queue[enter for 1GB]
+			- [ ] Please enter a numeric value for the amount of GBs you want to dedicate to the message queue
