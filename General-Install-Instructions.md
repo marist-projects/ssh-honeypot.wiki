@@ -21,7 +21,7 @@
 		- [ ] Specify a port range or comma-separated ports to install honeypots on [22-30 or 22,2222,30]
 			- [ ] You can manually enter ports separated by a comma or enter a port range
 		- [ ] Please specify the ip that rsyslog should send logs to [press enter for none | format: 0.0.0.0:Port]
-			- [ ] You can enter your Syslog server ip here, followed by the port. If you do not want the logs to be send anywhere just hit enter
+			- [ ] You can enter your Syslog server ip here, followed by the port. If you do not want the logs to be sent anywhere just hit enter
 		- [ ] Which protocol would you like to use for SYSLOG (UDP or TCP)
 			- [ ] Specify UDP or TCP for sending your logs
 		- [ ] Please specify the maximum number of GB to store for message queue[enter for 1GB]
