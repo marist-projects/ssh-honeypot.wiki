@@ -1,4 +1,4 @@
-- [ ] Pre-Install Commands
+- [ ] **Pre-Install Commands**
 	- [ ] Update and Upgrade Packages 
 		- [ ] <code>apt-get update && apt-get upgrade</code> / <code>yum update && yum upgrade</code>
 	- [ ] Resizing your SD Card
@@ -12,7 +12,7 @@
 	- [ ] Move into the folder and change file permissions
 		- [ ] <code>cd ssh-honeypot</code>
 		- [ ] <code>chmod +x install.sh</code>
-- [ ] Install Commands
+- [ ] **Install Commands**
 	- [ ] Run install script
 		- [ ] <code>./install.sh</code>
 	- [ ] Install Options
